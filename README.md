@@ -1,105 +1,101 @@
 # GoCPNS
 
-Platform kuis interaktif, simulasi Tryout CAT BKN 110 soal, rangkuman materi, dan perpustakaan arsip CPNS (TWK, TIU, TKP, dan SKB) bergaya game taktil. Dibangun dengan Laravel 12 (PHP 8.3), Blade SSR modular, Tailwind CSS, Alpine.js, GSAP, MySQL 8.0, dan Docker Compose.
+**GoCPNS** adalah platform persiapan seleksi CPNS bergaya game taktil yang memadukan latihan soal SKD (**TWK**, **TIU**, **TKP**), latihan **SKB**, simulasi **Tryout CAT BKN 110 soal**, rangkuman materi, serta perpustakaan arsip belajar dalam satu aplikasi web yang cepat, responsif, dan ramah mesin pencari.
 
-## Prasyarat
+Mengusung identitas visual **Nusantara Modern Tactile** (palet *Gading Batik & Indigo Nusantara*, logo *Monogram G-Kompas Nusantara*, serta tipografi *Plus Jakarta Sans* & *JetBrains Mono*), GoCPNS dirancang agar nyaman dipakai belajar lama di desktop, tablet, maupun ponsel.
 
-- Docker Engine dan Docker Compose V2 (`docker compose`)
-- Opsional untuk build frontend di host: Node.js 22+ dan npm
+---
 
-## Menjalankan Secara Lokal (Docker Compose)
+## Fitur Utama
 
-1. Salin file konfigurasi lingkungan:
+### 1. Peta Misi Bertahap (Quest Map)
+- **25 stage terstruktur** lintas seluruh sub-materi CPNS:
+  - **TWK (8 stage):** Pancasila, UUD 1945 & Lembaga Negara, NKRI & Otonomi Daerah, Bhinneka Tunggal Ika, Nasionalisme, Bela Negara, Integritas & Anti Korupsi, serta Bahasa Indonesia Baku.
+  - **TIU (6 stage):** Analogi Verbal, Silogisme & Penalaran Analitis, Deret Angka, Aritmatika & Himpunan, Perbandingan & Kecepatan, serta Peluang & Logika Figural.
+  - **TKP (6 stage):** Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK & Transformasi Digital, Profesionalisme, serta Anti Radikalisme.
+  - **SKB (5 stage):** Pranata Komputer & TI, Tenaga Pendidik & Guru, Kesehatan & Keperawatan, Hukum & Kejaksaan, serta Administrasi & Kebijakan Publik.
+- Dilengkapi kartu **Misi Rekomendasi Berikutnya**, penilaian bintang 1-3 per stage, dan pembahasan instan setiap kali menjawab.
 
-```bash
-cp .env.example .env
+### 2. Bank Soal Terverifikasi (1.226 Soal)
+- **519 soal TWK**, **272 soal TIU**, **185 soal TKP** (dengan bobot nilai unik 1 sampai 5 di setiap opsi A-E), dan **250 soal SKB** lengkap dengan kunci jawaban dan pembahasan.
+- Mendukung penambahan paket soal baru secara aman melalui perintah CLI `php artisan gocpns:import-questions`.
+
+### 3. Simulasi Tryout CAT Resmi BKN
+- Komposisi resmi **110 soal** (30 TWK, 35 TIU, 45 TKP) dengan batas waktu **100 menit** yang divalidasi penuh oleh server.
+- Evaluasi otomatis terhadap **Ambang Batas (Passing Grade) BKN**: TWK minimal **65**, TIU minimal **80**, dan TKP minimal **166**.
+- Dilengkapi navigasi nomor soal 1-110 (split-view di desktop, bottom-sheet di ponsel), penanda **Ragu-ragu**, serta **shortcut keyboard** (`A`-`E` pilih jawaban, panah kiri/kanan pindah soal, `R` ragu-ragu).
+
+### 4. Sistem Gamifikasi & Guest-First Flow
+- **XP & Combo Multiplier:** Jawaban benar beruntun memicu pengganda XP (`x1.5` di combo 3+, `x2` di combo 5+), ditambah bonus penyelesaian stage dan bonus lulus Passing Grade CAT.
+- **6 Tingkat Pangkat ASN:** Progres level mulai dari *Calon Pejuang*, *Pelamar Siaga*, *Analis Muda*, *Pranata Ahli*, *Kepala Bidang*, hingga *Pejabat Utama Nusantara*.
+- **Daily Streak (WIB), 8 Badge Pencapaian, & Papan Peringkat:** Peringkat mingguan dan global berbasis skor peserta asli.
+- **Langsung Main Tanpa Login:** Pengunjung dapat langsung mencoba latihan dan Tryout; saat membuat akun atau masuk, seluruh riwayat, XP, dan skor sesi tamu otomatis dipindahkan ke akun pengguna.
+
+### 5. Perpustakaan Arsip, Materi, & Kalkulator Passing Grade
+- **Perpustakaan Arsip (`/arsip`):** Indeks **3.002 berkas belajar CPNS** (PDF modul, video pembahasan, slide presentasi, dokumen latihan, gambar cheat sheet, dan formasi 2026) dengan pencarian kata kunci, filter kategori/format, pagination taktil, pilihan 24/48/96 berkas per halaman, mode tampilan **Kartu / Daftar Ringkas**, serta pembaca PDF & pemutar video langsung di browser.
+- **Rangkuman Materi (`/materi`):** 22 artikel materi & trik cepat terstruktur per sub-topik.
+- **Kalkulator Passing Grade (`/passing-grade-cpns`):** Simulasi kelulusan interaktif lintas jalur Umum, Cumlaude, Diaspora, Disabilitas, dan Putra/Putri Papua.
+
+### 6. Animasi Halus & Aksesibilitas
+- Digerakkan oleh **GSAP + ScrollTrigger** (`transform` & `opacity` GPU-only): staggered hero entrance, animasi count-up angka & XP saat halaman dibuka, pengisian progress bar XP (`scaleX`), animasi float ringan pada lencana fokal, scroll-reveal, dan garis progress baca.
+- Efek suara umpan balik ringan berbasis **Web Audio API** (dapat dimatikan kapan saja).
+- Menghormati `prefers-reduced-motion: reduce`, kontras teks WCAG AA/AAA, fokus keyboard kontras tinggi, dan ukuran target sentuh minimal `44x44px`.
+
+---
+
+## Arsitektur Keamanan & Anti-Cheat
+
+- **Zero Client Trust pada Kuis:** Kunci jawaban (`correct_option`), bobot TKP (`tkp_scores`), dan pembahasan disembunyikan di level Model (`$hidden`) dan tidak pernah dikirim ke browser sebelum jawaban disubmit.
+- **Validasi Skor & Waktu di Server:** Perhitungan skor, combo, XP, ambang batas BKN, dan batas waktu 100 menit Tryout CAT sepenuhnya dikalkulasi oleh layanan server Laravel.
+- **Proteksi IDOR:** Setiap sesi kuis memakai `uuid` acak dan diverifikasi melalui `QuizAttemptPolicy` (cocok dengan akun aktif atau hash SHA-256 dari cookie tamu terenkripsi HTTP-only).
+- **Proteksi Streaming Berkas:** Layanan streaming `/arsip` hanya melayani berkas terdaftar di database dengan pengecekan `realpath()`, allowlist MIME type ketat, dan blokir ekstensi eksekusi.
+- **Pertahanan Web Standar:** Eloquent ORM (anti SQL Injection), Blade auto-escaping (anti XSS), CSRF wajib di seluruh form & endpoint JSON, HTTP Security Headers (`Content-Security-Policy`, `X-Frame-Options`, `X-Content-Type-Options: nosniff`, `Referrer-Policy`, `Permissions-Policy`), serta Rate Limiting pada autentikasi, kuis, dan streaming.
+
+---
+
+## Arsitektur SEO
+
+- **Server-Side Rendering (Laravel Blade SSR):** Seluruh halaman pilar (`/twk`, `/tiu`, `/tkp`, `/skb`, `/tryout-cat-cpns`, `/passing-grade-cpns`, `/materi`, `/arsip`) dan halaman klaster topik keluar sebagai HTML utuh.
+- **Structured Data (JSON-LD):** Menghasilkan skema valid `WebSite`, `Organization`, `BreadcrumbList`, `Quiz`, `LearningResource`, `Article`, dan `FAQPage`.
+- **Crawlability Otomatis:** Endpoint `/sitemap.xml` dinamis langsung dari database MySQL dan `/robots.txt` yang memblokir halaman sesi internal serta API.
+
+---
+
+## Tech Stack
+
+| Lapisan | Teknologi |
+| --- | --- |
+| Backend | Laravel 12, PHP 8.3 |
+| Database | MySQL 8.0 |
+| Frontend & Animasi | Blade SSR Modular, Tailwind CSS, Alpine.js, GSAP + ScrollTrigger, Vite |
+| Kontainerisasi | Docker Compose (Nginx, PHP-FPM, MySQL, Node) |
+| Pengujian | PHPUnit 11 (23 tests, 536 assertions) |
+
+---
+
+## Struktur Proyek
+
+```text
+gocpns/
+├── app/
+│   ├── Console/Commands/    # Perintah CLI impor soal JSON
+│   ├── Http/
+│   │   ├── Controllers/     # Controller halaman SSR, API kuis, arsip, & SEO
+│   │   ├── Middleware/      # SecurityHeaders & EnsureGuestToken
+│   │   └── Requests/        # Validasi FormRequest ketat
+│   ├── Models/              # Model Eloquent dengan $fillable & $hidden
+│   ├── Policies/            # QuizAttemptPolicy (anti IDOR)
+│   └── Services/            # QuizScoring, Tryout, Gamification, LibraryFile, SeoSchema
+├── database/
+│   ├── data/                # Dataset JSON terkurasi & terekstrak (soal, materi, arsip, FAQ)
+│   ├── migrations/          # Skema tabel MySQL 8
+│   └── seeders/             # CpnsContentSeeder idempoten
+├── docs/                    # Spesifikasi desain, DESIGN.md, audit korpus, & daftar tugas
+├── resources/
+│   ├── css/                 # Token warna, komponen 3D tactile, aksesibilitas
+│   ├── js/                  # Mesin kuis, mesin CAT, animasi GSAP, Web Audio SFX
+│   └── views/               # Layout, partials, komponen, dan 18 halaman Blade modular
+├── routes/                  # Rute web SEO silo & API JSON terproteksi CSRF
+├── scripts/                 # Skrip Python audit korpus & ekstraktor soal PDF
+└── tests/                   # Unit & Feature tests (scoring, CAT, keamanan, SEO)
 ```
-
-2. Bangun dan jalankan layanan `web` (Nginx), `app` (PHP 8.3 FPM), dan `db` (MySQL 8.0):
-
-```bash
-docker compose up -d --build
-```
-
-3. Pasang dependensi PHP dan buat `APP_KEY`:
-
-```bash
-docker compose exec app composer install
-docker compose exec app php artisan key:generate
-```
-
-4. Jalankan migrasi dan seeder bank soal, materi, FAQ, dan katalog arsip:
-
-```bash
-docker compose exec app php artisan migrate --seed
-```
-
-5. Bangun aset frontend (Tailwind CSS + Alpine.js + GSAP) lewat container `node`:
-
-```bash
-docker compose --profile tools run --rm node
-```
-
-6. Buka aplikasi di browser pada `http://127.0.0.1:8080`.
-
-## Mode Pengembangan Frontend (Vite HMR)
-
-```bash
-docker compose --profile dev run --rm --service-ports node sh -c "npm install && npm run dev"
-```
-
-Atau langsung di host jika Node.js dan npm terpasang:
-
-```bash
-npm install
-npm run build
-```
-
-## Berpindah ke Cloud MySQL Produksi
-
-Infrastruktur GoCPNS dirancang agar berpindah ke layanan Cloud MySQL (AWS RDS, Google Cloud SQL, PlanetScale, TiDB Cloud, Aiven) cukup dengan mengubah file `.env`:
-
-1. Ubah kredensial database pada `.env`:
-
-```dotenv
-APP_ENV=production
-APP_DEBUG=false
-APP_URL=https://gocpns.id
-
-DB_HOST=your-cloud-mysql-host.example.com
-DB_PORT=3306
-DB_DATABASE=gocpns_prod
-DB_USERNAME=gocpns_app
-DB_PASSWORD=strong-secret-password
-MYSQL_ATTR_SSL_CA=/etc/ssl/certs/ca-certificates.crt
-
-SESSION_SECURE_COOKIE=true
-```
-
-2. Jalankan layanan aplikasi tanpa menyalakan container `db` lokal:
-
-```bash
-docker compose up -d --no-deps --build web app
-docker compose exec app php artisan migrate --force
-docker compose exec app php artisan config:cache
-docker compose exec app php artisan route:cache
-docker compose exec app php artisan view:cache
-```
-
-## Menjalankan Pengujian (PHPUnit)
-
-```bash
-docker compose exec app php artisan test
-```
-
-## Mengimpor Bank Soal Tambahan
-
-```bash
-docker compose exec app php artisan gocpns:import-questions database/data/questions_curated.json
-```
-
-## Catatan Keamanan & Volume Arsip
-
-- Container `app` menjalankan PHP-FPM sebagai user non-root `gocpns`.
-- Direktori sumber CPNS `/mnt/D/CPNS` di-mount secara read-only ke `/cpns-source` pada container `app` dan diakses hanya melalui layanan streaming tervalidasi (allowlist MIME, proteksi path traversal, dan rate limit).
-- Port Nginx (`127.0.0.1:8080`) dan MySQL lokal (`127.0.0.1:3307`) hanya terikat ke antarmuka loopback host.
