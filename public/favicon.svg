@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="GoCPNS Logo">
+  <!-- Tactile bottom shadow -->
+  <rect x="4" y="8" width="56" height="52" rx="14" fill="#132742"/>
+  <!-- Main Indigo Nusantara stamp -->
+  <rect x="4" y="4" width="56" height="52" rx="14" fill="#1E3A5F"/>
+  <!-- Thin Gold inner border -->
+  <rect x="8.5" y="8.5" width="47" height="43" rx="10" fill="none" stroke="#D99B16" stroke-width="1.8" stroke-opacity="0.9"/>
+  <!-- Ivory G monogram arc -->
+  <path d="M40.5 23.2A12.5 12.5 0 1 0 43.2 35.5H31.5V30.3H47.6V32.4A17.4 17.4 0 1 1 44.1 19.2Z" fill="#F6F5EF"/>
+  <!-- Gold compass needle pointing northeast -->
+  <polygon points="33.5,31.2 46.8,14.8 40.6,29.6" fill="#D99B16"/>
+  <polygon points="33.5,31.2 46.8,14.8 36.2,24.4" fill="#F6F5EF" fill-opacity="0.7"/>
+  <!-- Center pivot dot -->
+  <circle cx="33.5" cy="31.2" r="2.4" fill="#D99B16" stroke="#1E3A5F" stroke-width="1.2"/>
+</svg>

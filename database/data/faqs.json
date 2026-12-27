@@ -1,0 +1,242 @@
+[
+  {
+    "page_key": "home",
+    "question": "Apakah semua latihan soal dan Tryout CAT di GoCPNS gratis untuk dicoba tanpa login?",
+    "answer": "Ya, Anda dapat langsung memainkan latihan stage TWK, TIU, TKP, SKB maupun simulasi Tryout CAT 110 soal sebagai tamu tanpa harus mendaftar terlebih dahulu. Jika nanti Anda membuat akun, seluruh XP, pangkat ASN, dan riwayat tryout sesi tamu akan otomatis tersimpan ke profil Anda.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "home",
+    "question": "Bagaimana aturan penilaian skor SKD CPNS di GoCPNS?",
+    "answer": "GoCPNS menerapkan sistem penilaian resmi BKN yang dihitung 100 persen di sisi server: soal TWK, TIU, dan SKB bernilai +5 jika benar dan 0 jika salah atau kosong; sedangkan soal TKP memiliki bobot bertingkat 1 sampai 5 untuk setiap pilihan A hingga E.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "home",
+    "question": "Dari mana sumber soal dan perpustakaan arsip GoCPNS berasal?",
+    "answer": "Seluruh bank soal terkurasi, artikel rangkuman materi, dan 3.002 berkas di halaman Arsip GoCPNS dihimpun, diaudit, serta diindeks langsung dari koleksi korpus belajar CPNS yang mencakup modul TWK, TIU, TKP, SKB berbagai formasi, regulasi BKN, hingga pengumuman Formasi CPNS 2026.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "home",
+    "question": "Apakah GoCPNS nyaman digunakan di HP maupun laptop?",
+    "answer": "Ya, GoCPNS dirancang responsif untuk desktop, tablet, dan ponsel. Di desktop tersedia tampilan split-view CAT lengkap dengan pintasan papan ketik (A-E, Panah Kiri/Kanan, dan tombol R untuk ragu-ragu), sedangkan di ponsel tersedia navigasi bawah dan laci nomor soal yang praktis.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "home",
+    "question": "Apa fungsi sistem XP, Combo Streak, dan Pangkat ASN di GoCPNS?",
+    "answer": "Sistem gamifikasi membantu Anda menjaga konsistensi belajar harian menjelang tes SKD dan SKB. Setiap jawaban tepat dan penyelesaian stage memberikan XP, pengganda combo, lencana pencapaian, serta kenaikan Pangkat ASN dari Calon Pejuang hingga Pejabat Utama Nusantara.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "twk",
+    "question": "Berapa jumlah soal dan nilai ambang batas TWK pada SKD CPNS?",
+    "answer": "Pada ujian SKD CPNS resmi BKN, subtes TWK terdiri atas 30 soal dengan nilai maksimal 150 (benar +5, salah 0). Nilai ambang batas (passing grade) TWK untuk jalur Umum adalah 65, yang berarti Anda perlu menjawab benar minimal 13 soal.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "twk",
+    "question": "Materi apa saja yang diujikan dalam TWK CPNS terbaru?",
+    "answer": "Sesuai kisi-kisi Permenpan RB terbaru, materi TWK meliputi 5 pilar utama: Nasionalisme, Integritas, Bela Negara, Pilar Negara (Pancasila, UUD 1945, NKRI, Bhinneka Tunggal Ika), serta Bahasa Negara (Bahasa Indonesia sesuai EYD V dan penalaran wacana).",
+    "sort_order": 2
+  },
+  {
+    "page_key": "twk",
+    "question": "Mengapa soal TWK CPNS sekarang terasa lebih panjang dan analitis?",
+    "answer": "Soal TWK sejak beberapa periode terakhir beralih dari hafalan pasal semata menuju soal penalaran kasus (HOTS) untuk mengukur implementasi nyata nilai Pancasila, integritas, dan bela negara dalam situasi kerja ASN sehari-hari.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "twk",
+    "question": "Berapa lama waktu ideal untuk mengerjakan 30 soal TWK saat Tryout CAT?",
+    "answer": "Waktu ideal pengerjaan 30 soal TWK adalah sekitar 20 sampai 25 menit. Jika menemukan soal wacana Bahasa Indonesia yang panjang, baca pertanyaan terlebih dahulu lalu pindai kalimat utama paragraf agar lebih hemat waktu.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "twk",
+    "question": "Apakah amandemen UUD 1945 masih sering keluar di soal TWK?",
+    "answer": "Ya, terutama pemahaman fungsi dan kewenangan lembaga negara pasca-amandemen seperti perbedaan pengujian peraturan oleh MA dan MK, hak prerogatif Presiden Pasal 14, hak pendidikan Pasal 31, serta Pasal 37 ayat (5) tentang bentuk NKRI.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "tiu",
+    "question": "Berapa nilai ambang batas TIU CPNS untuk jalur Umum dan Cum Laude?",
+    "answer": "Jumlah soal TIU pada SKD adalah 35 soal dengan skor maksimal 175. Passing grade TIU jalur Umum adalah 80 (minimal 16 benar), jalur Cum Laude dan Diaspora minimal 85, serta jalur Disabilitas dan Putra/Putri Papua minimal 60.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "tiu",
+    "question": "Tiga kemampuan apa saja yang diuji pada subtes TIU?",
+    "answer": "TIU mengukur tiga kemampuan utama: Kemampuan Verbal (analogi, silogisme, penalaran analitis), Kemampuan Numerik (berhitung cepat, deret angka, perbandingan kuantitatif, soal cerita), dan Kemampuan Figural (analogi gambar, ketidaksamaan, dan serial spasial).",
+    "sort_order": 2
+  },
+  {
+    "page_key": "tiu",
+    "question": "Bagaimana trik agar tidak kehabisan waktu saat mengerjakan soal hitung TIU?",
+    "answer": "Hafalkan tabel pecahan istimewa (12,5% = 1/8, 37,5% = 3/8, 66,67% = 2/3), kerjakan soal analogi dan deret singkat terlebih dahulu, serta tandai 'Ragu-ragu' pada soal cerita panjang agar tidak menyita waktu soal lain yang lebih cepat dijawab.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "tiu",
+    "question": "Apakah peserta boleh menggunakan kalkulator saat ujian CAT TIU BKN?",
+    "answer": "Tidak. Pada ujian CAT BKN resmi, peserta tidak diperbolehkan membawa kalkulator atau alat hitung elektronik, tetapi panitia menyediakan kertas buram dan pensil di ruang ujian untuk coretan perhitungan.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "tiu",
+    "question": "Topik TIU mana yang paling cepat menyumbang poin untuk menembus ambang batas 80?",
+    "answer": "Analogi verbal, deret angka/huruf dasar, silogisme formal, dan perbandingan senilai/berbalik nilai biasanya menjadi penyumbang poin tercepat karena polanya sangat terstruktur bila rutin dilatih melalui stage GoCPNS.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "tkp",
+    "question": "Berapa jumlah soal dan ambang batas TKP pada SKD CPNS?",
+    "answer": "Subtes TKP terdiri atas 45 soal dengan skor maksimal 225. Setiap pilihan jawaban A hingga E memiliki rentang skor 1 sampai 5 (tidak ada skor 0 jika dijawab). Ambang batas TKP jalur Umum adalah 166.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "tkp",
+    "question": "Apa saja enam aspek yang dinilai dalam TKP CPNS?",
+    "answer": "Enam aspek resmi TKP meliputi Pelayanan Publik, Jejaring Kerja, Sosial Budaya, Teknologi Informasi dan Komunikasi (TIK), Profesionalisme, serta Anti Radikalisme.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "tkp",
+    "question": "Bagaimana cara konsisten memilih opsi bernilai 5 pada soal TKP?",
+    "answer": "Kenali fokus aspek yang diuji dari kalimat soal, lalu cari pilihan yang paling proaktif, solutif, berempati, kolaboratif, taat SOP, serta berlandaskan nilai BerAKHLAK dan kesetiaan pada Pancasila serta NKRI.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "tkp",
+    "question": "Apakah soal TKP boleh dikosongkan jika ragu?",
+    "answer": "Jangan pernah mengosongkan soal TKP! Jika kosong nilainya 0, sedangkan jika dijawab Anda pasti memperoleh minimal 1 hingga 5 poin. Pastikan semua 45 nomor TKP terisi sebelum waktu 100 menit habis.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "tkp",
+    "question": "Mengapa banyak peserta menyarankan mengerjakan TKP lebih dulu saat Tryout CAT?",
+    "answer": "Soal TKP memiliki narasi kasus yang panjang dan membutuhkan konsentrasi baca tinggi untuk membedakan opsi bernilai 4 dan 5. Mengerjakannya di awal saat pikiran masih segar sering membantu mendongkrak skor TKP di atas 190.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "skb",
+    "question": "Apa itu SKB CPNS dan berapa bobot nilainya terhadap kelulusan akhir?",
+    "answer": "SKB (Seleksi Kompetensi Bidang) adalah tahapan seleksi setelah lulus SKD yang menguji kompetensi teknis sesuai jabatan formasi yang dilamar. Sesuai ketentuan Permenpan RB, integrasi nilai akhir CPNS umumnya menggunakan bobot 40 persen SKD dan 60 persen SKB.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "skb",
+    "question": "Siapa saja peserta yang berhak melaju ke tahap SKB?",
+    "answer": "Peserta yang memenuhi seluruh nilai ambang batas SKD sekaligus masuk dalam peringkat terbaik paling banyak 3 (tiga) kali jumlah kebutuhan masing-masing jabatan pada formasi yang dilamar.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "skb",
+    "question": "Apakah seluruh formasi SKB menggunakan sistem CAT BKN?",
+    "answer": "Pada instansi daerah, SKB seluruhnya dilaksanakan dengan sistem CAT BKN. Pada instansi pusat (kementerian/lembaga), selain SKB CAT BKN juga dapat ditambahkan SKB tambahan seperti wawancara, tes praktik kerja, psikotes, atau kesamaptaan sesuai pengumuman instansi.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "skb",
+    "question": "Bidang SKB apa saja yang tersedia untuk latihan dan arsip di GoCPNS?",
+    "answer": "GoCPNS menyediakan latihan kuis terkurasi untuk lima klaster SKB populer (Pranata Komputer/IT, Pendidik/Guru, Kesehatan, Hukum/Kejaksaan, dan Kebijakan Publik/Perencana) serta lebih dari 750 berkas arsip SKB berbagai jabatan di halaman Arsip.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "skb",
+    "question": "Apakah ada nilai ambang batas (passing grade) untuk SKB CAT BKN?",
+    "answer": "Secara umum SKB CAT BKN tidak memberlakukan nilai ambang batas khusus kecuali diatur tersendiri oleh instansi tertentu (misalnya untuk tes kesamaptaan atau keterampilan tertentu), melainkan langsung diintegrasikan dengan skor SKD untuk pemeringkatan akhir.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "tryout",
+    "question": "Berapa jumlah soal dan durasi resmi Tryout CAT SKD di GoCPNS?",
+    "answer": "Tryout CAT GoCPNS mengikuti format resmi BKN: 110 soal yang terdiri dari 30 soal TWK, 35 soal TIU, dan 45 soal TKP dengan batas waktu tepat 100 menit yang divalidasi langsung oleh server.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "tryout",
+    "question": "Apakah waktu ujian tetap berjalan jika halaman ditutup atau dimuat ulang?",
+    "answer": "Ya, demi menjaga objektivitas simulasi anti-cheat layaknya CAT BKN asli, waktu selesai (expires_at) dikunci di server saat Anda menekan tombol Mulai Tryout. Jika halaman dimuat ulang, jawaban yang sudah dipilih tetap tersimpan dan penghitung waktu menyinkronkan sisa detik resmi dari server.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "tryout",
+    "question": "Apa guna fitur tombol Ragu-ragu pada arena Tryout CAT?",
+    "answer": "Tombol Ragu-ragu (atau pintasan huruf R di keyboard desktop) menandai nomor soal dengan warna kuning emas di peta navigasi 1-110 agar Anda mudah kembali meninjau soal tersebut sebelum mengakhiri ujian.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "tryout",
+    "question": "Kapan pembahasan lengkap dan kunci jawaban Tryout CAT ditampilkan?",
+    "answer": "Untuk mencegah kebocoran kunci jawaban selama simulasi berlangsung, kunci jawaban dan pembahasan lengkap setiap soal baru dibuka secara otomatis di halaman Hasil setelah sesi Tryout selesai atau waktu habis.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "tryout",
+    "question": "Apakah saya langsung mendapat status Lulus atau Tidak Lulus Passing Grade setelah selesai?",
+    "answer": "Ya. Sistem server GoCPNS langsung menghitung skor TWK, TIU, TKP, dan total skor Anda serta menampilkan status kelulusan ambang batas BKN (TWK >= 65, TIU >= 80, TKP >= 166) lengkap dengan rekomendasi topik yang perlu diperkuat.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "passing-grade",
+    "question": "Berapa nilai ambang batas (Passing Grade) SKD CPNS untuk jalur Umum?",
+    "answer": "Untuk pelamar kebutuhan Umum, nilai ambang batas resmi SKD BKN adalah TWK minimal 65, TIU minimal 80, dan TKP minimal 166. Ketiga kategori wajib terpenuhi bersamaan agar dinyatakan memenuhi passing grade.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "passing-grade",
+    "question": "Jika total skor SKD saya 420 tetapi TWK hanya 60, apakah saya dinyatakan lulus passing grade?",
+    "answer": "Tidak. Pada jalur Umum, syarat kelulusan ambang batas bersifat kumulatif per subtes (harus memenuhi TWK >= 65, TIU >= 80, dan TKP >= 166 secara bersamaan). Satu subtes saja yang kurang membuat peserta tidak memenuhi ambang batas.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "passing-grade",
+    "question": "Bagaimana aturan Passing Grade untuk kebutuhan khusus Cum Laude dan Diaspora?",
+    "answer": "Berdasarkan Kepmenpan RB tentang Nilai Ambang Batas Kebutuhan Khusus, pelamar lulusan terbaik (Cum Laude) dan Diaspora mensyaratkan nilai kumulatif SKD paling rendah 311 dan nilai TIU paling rendah 85.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "passing-grade",
+    "question": "Bagaimana aturan Passing Grade untuk Penyandang Disabilitas dan Putra/Putri Papua?",
+    "answer": "Pelamar kebutuhan khusus Penyandang Disabilitas serta Putra/Putri Papua dan Papua Barat mensyaratkan nilai kumulatif SKD paling rendah 286 dan nilai TIU paling rendah 60.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "passing-grade",
+    "question": "Apakah memenuhi Passing Grade otomatis menjamin lolos ke tahap SKB?",
+    "answer": "Belum tentu. Memenuhi passing grade adalah syarat wajib pertama, namun peserta tetap akan diperingkat berdasarkan nilai total SKD tertinggi untuk diambil maksimal 3 kali jumlah kuota formasi guna mengikuti SKB.",
+    "sort_order": 5
+  },
+  {
+    "page_key": "library",
+    "question": "Berapa jumlah berkas yang tersedia di Arsip Perpustakaan GoCPNS?",
+    "answer": "Perpustakaan GoCPNS mengindeks 3.002 berkas belajar CPNS yang telah lulus audit keamanan dan keutuhan data, terdiri dari PDF modul dan soal, video pembahasan MP4/MKV, dokumen Word, slide presentasi, infografis cheat sheet, spreadsheet, dan arsip simulasi.",
+    "sort_order": 1
+  },
+  {
+    "page_key": "library",
+    "question": "Apakah seluruh berkas di halaman Arsip aman dibuka dan diunduh?",
+    "answer": "Ya. Seluruh berkas telah dipindai melalui verifikasi magic bytes dan hash SHA-256. Berkas berbahaya (.exe dan .apk), berkas korup byte nol, serta pamflet promosi telah dikeluarkan dan dicatat transparan di laporan audit korpus.",
+    "sort_order": 2
+  },
+  {
+    "page_key": "library",
+    "question": "Bisakah saya membaca PDF dan menonton video pembelajaran langsung di browser?",
+    "answer": "Ya. Berkas PDF, video MP4/MKV, dan gambar infografis disajikan langsung secara streaming (termasuk dukungan HTTP Range untuk pemutaran video yang mulus) sehingga Anda bisa belajar tanpa wajib mengunduh terlebih dahulu.",
+    "sort_order": 3
+  },
+  {
+    "page_key": "library",
+    "question": "Bagaimana cara cepat menemukan materi SKB atau Formasi CPNS 2026 di halaman Arsip?",
+    "answer": "Gunakan kotak pencarian kata kunci (misalnya ketik 'Kejaksaan', 'Pranata Komputer', 'Mahkamah Agung', atau 'Viracun') dikombinasikan dengan filter kategori (TWK, TIU, TKP, SKB, Tryout, Formasi 2026, Regulasi, Psikotes) dan filter format berkas.",
+    "sort_order": 4
+  },
+  {
+    "page_key": "library",
+    "question": "Mengapa beberapa dokumen memiliki nama ekstensi lama namun tetap bisa dibuka sebagai PDF atau DOCX?",
+    "answer": "Skrip katalogisasi GoCPNS mendeteksi tipe berkas asli berdasarkan magic bytes header (bukan sekadar nama ekstensi) sehingga cheat sheet berakhiran .id maupun modul .pdf_ dan .docx_ tetap disajikan dengan MIME type asli yang benar di peramban.",
+    "sort_order": 5
+  }
+]

@@ -1,0 +1,83 @@
+services:
+  web:
+    image: nginx:1.27-alpine
+    container_name: gocpns_web
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${APP_HTTP_PORT:-8080}:80"
+    volumes:
+      - ./:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+    networks:
+      - gocpns_net
+
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+      args:
+        UID: ${DOCKER_UID:-1000}
+        GID: ${DOCKER_GID:-1000}
+    container_name: gocpns_app
+    restart: unless-stopped
+    working_dir: /var/www/html
+    environment:
+      CPNS_SOURCE_DIR: /cpns-source
+    volumes:
+      - ./:/var/www/html
+      - /mnt/D/CPNS:/cpns-source:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - gocpns_net
+
+  db:
+    image: mysql:8.0
+    container_name: gocpns_db
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${DB_EXTERNAL_PORT:-3307}:3306"
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-gocpns}
+      MYSQL_USER: ${DB_USERNAME:-gocpns}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-gocpns_secret}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-gocpns_root_secret}
+      TZ: Asia/Jakarta
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-authentication-plugin=mysql_native_password
+    volumes:
+      - gocpns_mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_ROOT_PASSWORD:-gocpns_root_secret}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - gocpns_net
+
+  node:
+    image: node:22-alpine
+    container_name: gocpns_node
+    profiles:
+      - tools
+      - dev
+    working_dir: /var/www/html
+    volumes:
+      - ./:/var/www/html
+    command: sh -c "npm install && npm run build"
+    networks:
+      - gocpns_net
+
+volumes:
+  gocpns_mysql_data:
+    driver: local
+
+networks:
+  gocpns_net:
+    driver: bridge

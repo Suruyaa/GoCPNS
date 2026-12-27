@@ -1,0 +1,508 @@
+/* ==========================================================================
+   GoCPNS Tactile 3D Surface & Interactive Component Styles
+   Border 2px + Solid 4px Bottom Shadow, Depresses 3px on Active Press
+   ========================================================================== */
+
+/* Tactile Buttons */
+.btn-tactile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.25rem;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  border-radius: var(--radius-control);
+  border-width: 2px;
+  border-style: solid;
+  text-decoration: none;
+  user-select: none;
+  transition: transform 90ms ease, box-shadow 90ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+.btn-tactile:active:not(:disabled):not([aria-disabled='true']) {
+  transform: translateY(3px);
+}
+
+.btn-tactile:disabled,
+.btn-tactile[aria-disabled='true'] {
+  opacity: 0.55;
+  transform: none;
+}
+
+/* Variant: Primary Indigo */
+.btn-indigo {
+  background-color: var(--brand-indigo);
+  border-color: var(--brand-indigo-dark);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--brand-indigo-dark);
+}
+
+.btn-indigo:hover:not(:disabled) {
+  background-color: #244774;
+}
+
+.btn-indigo:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--brand-indigo-dark);
+}
+
+/* Variant: Crimson CTA (Tryout CAT / Action) */
+.btn-crimson {
+  background-color: var(--accent-crimson);
+  border-color: var(--accent-crimson-dark);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--accent-crimson-dark);
+}
+
+.btn-crimson:hover:not(:disabled) {
+  background-color: #D43434;
+}
+
+.btn-crimson:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--accent-crimson-dark);
+}
+
+/* Variant: Gold Achievement */
+.btn-gold {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold-dark);
+  color: #162231;
+  box-shadow: 0 4px 0 var(--accent-gold-dark);
+}
+
+.btn-gold:hover:not(:disabled) {
+  background-color: #E4A620;
+}
+
+.btn-gold:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--accent-gold-dark);
+}
+
+/* Variant: Emerald Correct / Confirm */
+.btn-emerald {
+  background-color: var(--state-emerald);
+  border-color: var(--state-emerald-dark);
+  color: #FFFFFF;
+  box-shadow: 0 4px 0 var(--state-emerald-dark);
+}
+
+.btn-emerald:hover:not(:disabled) {
+  background-color: #199046;
+}
+
+.btn-emerald:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--state-emerald-dark);
+}
+
+/* Variant: Secondary Surface */
+.btn-surface {
+  background-color: var(--bg-surface);
+  border-color: var(--border-base);
+  color: var(--ink-primary);
+  box-shadow: 0 4px 0 var(--border-base);
+}
+
+.btn-surface:hover:not(:disabled) {
+  border-color: var(--brand-indigo);
+  background-color: #FAFBF9;
+}
+
+.btn-surface:active:not(:disabled) {
+  box-shadow: 0 1px 0 var(--border-base);
+}
+
+/* Size modifiers */
+.btn-sm {
+  min-height: 44px;
+  padding: 0.5rem 0.95rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  min-height: 52px;
+  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+}
+
+/* Static Data & Reading Containers (Flat 2px border, reserves 3D shadow for interactive elements) */
+.panel-static {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-base);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* Accessible Gold Text Utility (WCAG AA: 6.79:1 on #FFFFFF, 6.24:1 on #FDF5DF) */
+.text-gold-ink {
+  color: var(--accent-gold-text);
+}
+
+/* Tactile Card Surfaces (Interactive / Focal Elevated Panels) */
+.card-tactile {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-base);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 0 var(--border-base);
+}
+
+.card-tactile-interactive {
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-base);
+  border-radius: var(--radius-card);
+  box-shadow: 0 4px 0 var(--border-base);
+  transition: transform 110ms ease, box-shadow 110ms ease, border-color 140ms ease;
+}
+
+.card-tactile-interactive:hover {
+  border-color: var(--brand-indigo);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--brand-indigo-dark);
+}
+
+.card-tactile-interactive:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 var(--brand-indigo-dark);
+}
+
+.card-indigo-panel {
+  background-color: var(--brand-indigo);
+  border: 2px solid var(--brand-indigo-dark);
+  border-radius: var(--radius-card);
+  box-shadow: 0 5px 0 var(--brand-indigo-dark);
+  color: #FFFFFF;
+}
+
+/* Quiz & Tryout Answer Option Cards */
+.option-card {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.875rem;
+  text-align: left;
+  min-height: 56px;
+  padding: 0.9rem 1rem;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-base);
+  border-radius: var(--radius-card-sm);
+  box-shadow: 0 4px 0 var(--border-base);
+  color: var(--ink-primary);
+  transition: transform 90ms ease, box-shadow 90ms ease, border-color 120ms ease, background-color 120ms ease;
+}
+
+.option-card:hover:not(:disabled) {
+  border-color: var(--brand-indigo);
+  background-color: var(--brand-indigo-soft);
+}
+
+.option-card:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--brand-indigo-dark);
+}
+
+.option-card.is-selected {
+  border-color: var(--brand-indigo);
+  background-color: var(--brand-indigo-soft);
+  box-shadow: 0 4px 0 var(--brand-indigo-dark);
+}
+
+.option-card.is-correct {
+  border-color: var(--state-emerald);
+  background-color: var(--state-emerald-soft);
+  box-shadow: 0 4px 0 var(--state-emerald-dark);
+}
+
+.option-card.is-wrong {
+  border-color: var(--accent-crimson);
+  background-color: var(--accent-crimson-soft);
+  box-shadow: 0 4px 0 var(--accent-crimson-dark);
+}
+
+/* Keycap Badge (A-E) */
+.keycap-badge {
+  flex-shrink: 0;
+  width: 2rem;
+  height: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.875rem;
+  border-radius: var(--radius-badge);
+  border: 2px solid var(--border-base);
+  background-color: var(--bg-soft);
+  color: var(--ink-primary);
+  box-shadow: 0 2px 0 var(--border-base);
+}
+
+.option-card.is-selected .keycap-badge {
+  background-color: var(--brand-indigo);
+  border-color: var(--brand-indigo-dark);
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 var(--brand-indigo-dark);
+}
+
+.option-card.is-correct .keycap-badge {
+  background-color: var(--state-emerald);
+  border-color: var(--state-emerald-dark);
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 var(--state-emerald-dark);
+}
+
+.option-card.is-wrong .keycap-badge {
+  background-color: var(--accent-crimson);
+  border-color: var(--accent-crimson-dark);
+  color: #FFFFFF;
+  box-shadow: 0 2px 0 var(--accent-crimson-dark);
+}
+
+/* CAT Question Number Grid Cells (1-110, >=44x44px touch target) */
+.cat-cell {
+  min-width: 44px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  border-radius: var(--radius-badge);
+  border: 2px solid var(--border-base);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  transition: transform 80ms ease, background-color 120ms ease, border-color 120ms ease;
+}
+
+.cat-cell:hover {
+  border-color: var(--brand-indigo);
+}
+
+.cat-cell.is-answered {
+  background-color: var(--state-emerald);
+  border-color: var(--state-emerald-dark);
+  color: #FFFFFF;
+}
+
+.cat-cell.is-flagged {
+  background-color: var(--accent-gold);
+  border-color: var(--accent-gold-dark);
+  color: #162231;
+}
+
+.cat-cell.is-active {
+  border-color: var(--brand-indigo-dark);
+  box-shadow: 0 0 0 3px var(--brand-indigo);
+  transform: scale(1.04);
+}
+
+/* Form Controls */
+.input-tactile {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.65rem 0.95rem;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--border-base);
+  border-radius: var(--radius-control);
+  color: var(--ink-primary);
+  font-size: 0.95rem;
+  transition: border-color 120ms ease, box-shadow 120ms ease;
+}
+
+.input-tactile:focus {
+  border-color: var(--brand-indigo);
+}
+
+.input-tactile:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.input-tactile::placeholder {
+  color: var(--ink-muted);
+}
+
+/* XP & Progress Bar */
+.xp-track {
+  width: 100%;
+  height: 12px;
+  background-color: var(--bg-soft);
+  border: 1.5px solid var(--border-base);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.xp-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent-gold);
+  transition: width 320ms ease-out;
+}
+
+/* Subtle Nusantara Weaving Accent Divider (Purpose: Brand Identity Motif) */
+.nusantara-rule {
+  height: 4px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--brand-indigo) 0px,
+    var(--brand-indigo) 24px,
+    var(--accent-gold) 24px,
+    var(--accent-gold) 36px,
+    var(--accent-crimson) 36px,
+    var(--accent-crimson) 42px,
+    transparent 42px,
+    transparent 48px
+  );
+  border-radius: 999px;
+}
+
+/* HUD Pill */
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 36px;
+  padding: 0.25rem 0.7rem;
+  background-color: var(--bg-soft);
+  border: 1.5px solid var(--border-base);
+  border-radius: var(--radius-badge);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+/* Mobile Bottom Nav Safe Area */
+.mobile-nav-bar {
+  padding-bottom: max(0.4rem, env(safe-area-inset-bottom));
+}
+
+.has-mobile-nav {
+  padding-bottom: 5.5rem;
+}
+
+@media (min-width: 640px) {
+  .has-mobile-nav {
+    padding-bottom: 0;
+  }
+}
+
+/* Modal Backdrop & Bottom Sheet */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: rgba(19, 39, 66, 0.58);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .modal-backdrop {
+    align-items: center;
+    padding: 1.25rem;
+  }
+}
+
+.modal-panel {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 88vh;
+  overflow-y: auto;
+  background-color: var(--bg-surface);
+  border: 2px solid var(--brand-indigo-dark);
+  border-radius: var(--radius-modal) var(--radius-modal) 0 0;
+  box-shadow: 0 -4px 0 var(--brand-indigo-dark);
+}
+
+@media (min-width: 640px) {
+  .modal-panel {
+    border-radius: var(--radius-modal);
+    box-shadow: 0 6px 0 var(--brand-indigo-dark);
+  }
+}
+
+/* Custom Range Input for Passing Grade Calculator */
+input[type='range'].tactile-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1.5px solid var(--border-base);
+}
+
+input[type='range'].tactile-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--brand-indigo);
+  border: 2px solid var(--brand-indigo-dark);
+  box-shadow: 0 2px 0 var(--brand-indigo-dark);
+  cursor: pointer;
+}
+
+input[type='range'].tactile-range::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 8px;
+  background: var(--brand-indigo);
+  border: 2px solid var(--brand-indigo-dark);
+  box-shadow: 0 2px 0 var(--brand-indigo-dark);
+  cursor: pointer;
+}
+
+/* Smooth Scrolling & GPU Motion Hints (GSAP MOTION 3) */
+html {
+  scroll-behavior: smooth;
+}
+
+.reading-progress-track {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 50;
+  pointer-events: none;
+  background: transparent;
+}
+
+.reading-progress-bar {
+  height: 100%;
+  width: 100%;
+  background-color: var(--accent-gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+[data-float] {
+  will-change: transform;
+}
+
+[data-xp-bar] {
+  transform-origin: left center;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reading-progress-track {
+    display: none;
+  }
+
+  [data-float],
+  [data-xp-bar] {
+    will-change: auto;
+  }
+}
