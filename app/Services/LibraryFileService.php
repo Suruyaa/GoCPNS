@@ -94,8 +94,12 @@ class LibraryFileService
             throw new HttpException(403, 'Ekstensi berkas diblokir demi keamanan.');
         }
 
-        $sourceDir = (string) config('gocpns.source_dir', env('CPNS_SOURCE_DIR', '/cpns-source'));
-        $realBase = realpath($sourceDir);
+        $sourceDir = (string) config('gocpns.source_dir', storage_path('cpns-source'));
+        $realBase = $sourceDir !== '' ? realpath($sourceDir) : false;
+        if ($realBase === false || ! is_dir($realBase)) {
+            $fallbackBase = realpath(storage_path('cpns-source'));
+            $realBase = ($fallbackBase !== false && is_dir($fallbackBase)) ? $fallbackBase : false;
+        }
         if ($realBase === false || ! is_dir($realBase)) {
             throw new HttpException(404, 'Direktori sumber arsip belum terpasang.');
         }
@@ -113,6 +117,20 @@ class LibraryFileService
         }
 
         return $realFile;
+    }
+
+    /**
+     * Check whether the physical file for a registered resource is safely readable on disk.
+     */
+    public function isAvailable(LibraryResource $resource): bool
+    {
+        try {
+            $this->resolveSafePath($resource);
+
+            return true;
+        } catch (HttpException) {
+            return false;
+        }
     }
 
     /**

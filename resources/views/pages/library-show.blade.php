@@ -42,62 +42,70 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-3 pt-2">
-                        <x-tactile-button :href="$downloadUrl" variant="crimson">
-                            Unduh Berkas Aman
-                        </x-tactile-button>
-                        @if ($resource->isInlinePreviewable())
-                            <x-tactile-button :href="$streamUrl" target="_blank" rel="noopener noreferrer" variant="surface">
-                                Buka di Tab Baru
+                        @if ($fileAvailable ?? true)
+                            <x-tactile-button :href="$downloadUrl" variant="crimson">
+                                Unduh Berkas Aman
                             </x-tactile-button>
+                            @if ($resource->isInlinePreviewable())
+                                <x-tactile-button :href="$streamUrl" target="_blank" rel="noopener noreferrer" variant="surface">
+                                    Buka di Tab Baru
+                                </x-tactile-button>
+                            @endif
+                        @else
+                            <span class="inline-flex items-center px-3.5 py-2 rounded-[10px] border-2 border-[#D4DCE6] bg-[#EAECE4] text-xs font-bold text-[#4C5B6E]">
+                                Pratinjau berkas sedang tidak tersedia di server, baca cuplikan teks di bawah.
+                            </span>
                         @endif
                     </div>
                 </header>
 
                 {{-- Inline Media / Document Previewer --}}
-                @if ($resource->format_type === 'pdf')
-                    <section class="panel-static overflow-hidden">
-                        <div class="px-5 py-3 bg-[#1E3A5F] text-white flex items-center justify-between gap-2 text-xs font-bold">
-                            <span>Pembaca PDF Langsung</span>
-                            <a href="{{ $streamUrl }}" target="_blank" rel="noopener noreferrer" class="underline text-[#FDF5DF]">Layar Penuh</a>
-                        </div>
-                        <div class="bg-[#EAECE4]">
-                            <iframe
+                @if ($fileAvailable ?? true)
+                    @if ($resource->format_type === 'pdf')
+                        <section class="panel-static overflow-hidden">
+                            <div class="px-5 py-3 bg-[#1E3A5F] text-white flex items-center justify-between gap-2 text-xs font-bold">
+                                <span>Pembaca PDF Langsung</span>
+                                <a href="{{ $streamUrl }}" target="_blank" rel="noopener noreferrer" class="underline text-[#FDF5DF]">Layar Penuh</a>
+                            </div>
+                            <div class="bg-[#EAECE4]">
+                                <iframe
+                                    src="{{ $streamUrl }}"
+                                    title="Pratinjau PDF {{ $resource->title }}"
+                                    width="100%"
+                                    height="680"
+                                    class="w-full h-[520px] sm:h-[680px] border-0"
+                                ></iframe>
+                            </div>
+                        </section>
+                    @elseif ($resource->format_type === 'video')
+                        <section class="panel-static overflow-hidden">
+                            <div class="px-5 py-3 bg-[#1E3A5F] text-white text-xs font-bold">
+                                Pemutar Video Materi CPNS
+                            </div>
+                            <div class="bg-[#162231] aspect-video">
+                                <video
+                                    controls
+                                    preload="metadata"
+                                    width="1280"
+                                    height="720"
+                                    class="w-full h-full"
+                                >
+                                    <source src="{{ $streamUrl }}" type="{{ $resource->mime_type ?: 'video/mp4' }}">
+                                    Browser kamu belum mendukung pemutaran video HTML5. Silakan gunakan tombol Unduh Berkas Aman di atas.
+                                </video>
+                            </div>
+                        </section>
+                    @elseif ($resource->format_type === 'image')
+                        <section class="panel-static p-4 bg-white">
+                            <img
                                 src="{{ $streamUrl }}"
-                                title="Pratinjau PDF {{ $resource->title }}"
-                                width="100%"
-                                height="680"
-                                class="w-full h-[520px] sm:h-[680px] border-0"
-                            ></iframe>
-                        </div>
-                    </section>
-                @elseif ($resource->format_type === 'video')
-                    <section class="panel-static overflow-hidden">
-                        <div class="px-5 py-3 bg-[#1E3A5F] text-white text-xs font-bold">
-                            Pemutar Video Materi CPNS
-                        </div>
-                        <div class="bg-[#162231] aspect-video">
-                            <video
-                                controls
-                                preload="metadata"
-                                width="1280"
-                                height="720"
-                                class="w-full h-full"
+                                alt="Pratinjau gambar {{ $resource->title }}"
+                                width="1200"
+                                height="900"
+                                class="w-full h-auto rounded-[12px] border border-[#EAECE4]"
                             >
-                                <source src="{{ $streamUrl }}" type="{{ $resource->mime_type ?: 'video/mp4' }}">
-                                Browser kamu belum mendukung pemutaran video HTML5. Silakan gunakan tombol Unduh Berkas Aman di atas.
-                            </video>
-                        </div>
-                    </section>
-                @elseif ($resource->format_type === 'image')
-                    <section class="panel-static p-4 bg-white">
-                        <img
-                            src="{{ $streamUrl }}"
-                            alt="Pratinjau gambar {{ $resource->title }}"
-                            width="1200"
-                            height="900"
-                            class="w-full h-auto rounded-[12px] border border-[#EAECE4]"
-                        >
-                    </section>
+                        </section>
+                    @endif
                 @endif
 
                 {{-- Extracted Text Preview --}}

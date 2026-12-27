@@ -191,6 +191,7 @@ class LibraryController extends Controller
                 'resource' => $resource,
                 'categoryLabel' => $categoryLabel,
                 'formatLabel' => $formatLabel,
+                'fileAvailable' => $this->fileService->isAvailable($resource),
                 'streamUrl' => route('library.stream', $resource),
                 'downloadUrl' => route('library.stream', ['resource' => $resource, 'download' => 1]),
                 'relatedResources' => $relatedResources,

@@ -1,7 +1,7 @@
 <?php
 
 return [
-    'source_dir' => env('CPNS_SOURCE_DIR', '/cpns-source'),
+    'source_dir' => env('CPNS_SOURCE_DIR') ?: storage_path('cpns-source'),
 
     'guest_cookie' => [
         'name' => 'gocpns_guest',
