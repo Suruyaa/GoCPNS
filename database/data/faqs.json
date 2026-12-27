@@ -14,7 +14,7 @@
   {
     "page_key": "home",
     "question": "Dari mana sumber soal dan perpustakaan arsip GoCPNS berasal?",
-    "answer": "Seluruh bank soal terkurasi, artikel rangkuman materi, dan 3.002 berkas di halaman Arsip GoCPNS dihimpun, diaudit, serta diindeks langsung dari koleksi korpus belajar CPNS yang mencakup modul TWK, TIU, TKP, SKB berbagai formasi, regulasi BKN, hingga pengumuman Formasi CPNS 2026.",
+    "answer": "Seluruh bank soal terkurasi, artikel rangkuman materi, dan 1.863 berkas pilihan di halaman Arsip GoCPNS dihimpun, diaudit, serta diindeks langsung dari koleksi korpus belajar CPNS yang mencakup modul TWK, TIU, TKP, SKB berbagai formasi, regulasi BKN, hingga pengumuman Formasi CPNS 2026.",
     "sort_order": 3
   },
   {
@@ -212,7 +212,7 @@
   {
     "page_key": "library",
     "question": "Berapa jumlah berkas yang tersedia di Arsip Perpustakaan GoCPNS?",
-    "answer": "Perpustakaan GoCPNS mengindeks 3.002 berkas belajar CPNS yang telah lulus audit keamanan dan keutuhan data, terdiri dari PDF modul dan soal, video pembahasan MP4/MKV, dokumen Word, slide presentasi, infografis cheat sheet, spreadsheet, dan arsip simulasi.",
+    "answer": "Perpustakaan GoCPNS mengindeks 1.863 berkas belajar CPNS pilihan yang telah lulus audit keamanan dan keutuhan data, terdiri dari PDF modul dan soal, dokumen Word, slide presentasi, infografis cheat sheet, dan spreadsheet ringkas.",
     "sort_order": 1
   },
   {
