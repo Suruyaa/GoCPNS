@@ -368,14 +368,18 @@ class CpnsContentSeeder extends Seeder
 
         $now = now()->toDateTimeString();
         $batch = [];
+        $activeSlugs = [];
 
         foreach ($items as $row) {
             if (! is_array($row) || empty($row['slug']) || empty($row['relative_path'])) {
                 continue;
             }
 
+            $slug = mb_substr((string) $row['slug'], 0, 191);
+            $activeSlugs[] = $slug;
+
             $batch[] = [
-                'slug' => mb_substr((string) $row['slug'], 0, 191),
+                'slug' => $slug,
                 'title' => mb_substr(trim((string) ($row['title'] ?? $row['original_filename'] ?? 'Arsip CPNS')), 0, 255),
                 'original_filename' => mb_substr((string) ($row['original_filename'] ?? basename((string) $row['relative_path'])), 0, 255),
                 'relative_path' => mb_substr((string) $row['relative_path'], 0, 500),
@@ -417,6 +421,10 @@ class CpnsContentSeeder extends Seeder
                     'text_excerpt', 'page_count', 'is_published', 'updated_at',
                 ]
             );
+        }
+
+        if (count($activeSlugs) > 0) {
+            LibraryResource::query()->whereNotIn('slug', $activeSlugs)->delete();
         }
     }
 

@@ -49,8 +49,8 @@
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <img src="docs/screenshots/04-library-archive.png" alt="Perpustakaan 3.002 Arsip Belajar CPNS" width="100%" />
-      <p align="center"><strong>Perpustakaan 3.002 Arsip CPNS</strong><br />Pencarian judul &amp; isi, filter kategori dan format (PDF, Video, Slide, Dokumen), pagination taktil, serta mode Kartu &amp; Daftar Ringkas.</p>
+      <img src="docs/screenshots/04-library-archive.png" alt="Perpustakaan 1.863 Arsip Belajar CPNS" width="100%" />
+      <p align="center"><strong>Perpustakaan 1.863 Arsip CPNS (~820 MB)</strong><br />Pencarian judul &amp; isi, filter kategori dan format (PDF, Dokumen, Infografis, Slide, Spreadsheet), pagination taktil, serta mode Kartu &amp; Daftar Ringkas.</p>
     </td>
     <td width="50%" valign="top">
       <img src="docs/screenshots/05-passing-grade.png" alt="Kalkulator Passing Grade SKD BKN" width="100%" />
@@ -89,7 +89,7 @@
 | **TKP** (Tes Karakteristik Pribadi) | **185 soal** | 6 stage: Pelayanan Publik, Jejaring Kerja, Sosial Budaya, TIK, Profesionalisme, Anti Radikalisme *(skala bobot 1-5)* |
 | **SKB** (Seleksi Kompetensi Bidang) | **250 soal** | 5 rumpun: Pranata Komputer/TI, Pendidik/Guru, Kesehatan, Hukum & Kejaksaan, Administrasi & Kebijakan Publik |
 | **Total Bank Soal Interaktif** | **1.226 soal** | Dilengkapi kunci jawaban, pembahasan, dan dukungan impor CLI JSON |
-| **Perpustakaan Arsip (`/arsip`)** | **3.002 berkas** | 2.466 PDF, 289 video/audio, 111 dokumen, 88 infografis, 27 slide, 13 arsip, 8 spreadsheet *(pembaca & pemutar inline)* |
+| **Perpustakaan Arsip (`/arsip`)** | **1.863 berkas (~820 MB)** | 1.681 PDF, 90 dokumen, 70 infografis/cheat sheet, 14 slide, 8 spreadsheet *(ringkas di bawah 1 GB, pembaca inline)* |
 | **Rangkuman Materi & FAQ** | **22 artikel & 40 FAQ** | Terstruktur per kategori untuk belajar cepat dan penguatan SEO |
 
 ---

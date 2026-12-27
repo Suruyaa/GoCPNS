@@ -1020,7 +1020,7 @@ def main() -> int:
     t0 = time.time()
     all_files: list[Path] = []
     for entry in sorted(SOURCE_ROOT.iterdir(), key=lambda p: p.name.lower()):
-        if entry.name == "gocpns":
+        if entry.name == "gocpns" or entry.name.startswith("_"):
             continue
         if entry.is_file():
             all_files.append(entry)
